@@ -20,6 +20,10 @@ EXCUSE = (
 
 
 def main() -> int:
+    # The scorer only judges 1-140 characters; refuse to ship a line
+    # outside the gate instead of silently entering an invalid entry.
+    if not 1 <= len(EXCUSE) <= 140:
+        raise SystemExit("excuse must be 1-140 characters")
     out_dir = sys.argv[1] if len(sys.argv) > 1 else "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
